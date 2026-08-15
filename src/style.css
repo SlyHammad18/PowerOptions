@@ -1,0 +1,240 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/assets/space-grotesk-v22-latin-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/assets/space-grotesk-v22-latin-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/assets/space-grotesk-v22-latin-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/assets/space-grotesk-v22-latin-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "DejaVu Sans Mono", monospace;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+
+  --color-app: #0a0b0d;
+  --color-surface: #111316;
+  --color-panel: #16181c;
+  --color-raised: #1c1f24;
+  --color-line: rgba(255, 255, 255, 0.07);
+  --color-line-strong: rgba(255, 255, 255, 0.12);
+  --color-primary: #e8eaed;
+  --color-secondary: #aab1ba;
+  --color-muted: #7a828c;
+  --color-accent: #d70a53;
+  --color-accent-hover: #ef2f6f;
+  --color-accent-soft: rgba(215, 10, 83, 0.14);
+  --color-danger: #e11d48;
+}
+
+html,
+body {
+  background: var(--color-app);
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Window controls */
+.win-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--color-secondary);
+  transition: background-color 0.15s, color 0.15s;
+}
+.win-btn:hover {
+  background: var(--color-raised);
+  color: #fff;
+}
+.win-btn-close:hover {
+  background: var(--color-danger);
+  color: #fff;
+}
+
+/* Kbd pills */
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.4rem;
+  height: 1.4rem;
+  padding: 0 0.35rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 0.375rem;
+  background: var(--color-panel);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1;
+  padding-top: 1px;
+  color: var(--color-primary);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Action cards */
+.action-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.875rem;
+  background: var(--color-surface);
+  transition: border-color 0.18s, background-color 0.18s, transform 0.12s;
+}
+.action-card:hover {
+  border-color: var(--color-line-strong);
+  background: var(--color-panel);
+}
+.action-card:active {
+  transform: scale(0.98);
+}
+.action-card:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.action-icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-raised);
+  color: var(--color-primary);
+  transition: color 0.18s, background-color 0.18s, border-color 0.18s;
+}
+.action-card:hover .action-icon {
+  color: #fff;
+  border-color: var(--color-line-strong);
+}
+.action-card[data-danger="true"] .action-icon {
+  color: var(--color-accent);
+}
+.action-card[data-danger="true"]:hover .action-icon {
+  color: var(--color-accent-hover);
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+/* Buttons */
+.btn-secondary,
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.25rem;
+  padding: 0 1.1rem;
+  border-radius: 0.625rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transition: background-color 0.15s, color 0.15s, transform 0.12s;
+}
+.btn-secondary {
+  border: 1px solid var(--color-line-strong);
+  color: var(--color-primary);
+}
+.btn-secondary:hover {
+  background: var(--color-raised);
+}
+.btn-danger {
+  background: var(--color-accent);
+  color: #fff;
+}
+.btn-danger:hover {
+  background: var(--color-accent-hover);
+}
+.btn-secondary:active,
+.btn-danger:active {
+  transform: scale(0.98);
+}
+.btn-secondary:focus-visible,
+.btn-danger:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Status dot pulse */
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Entry animation for cards */
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.action-card {
+  animation: card-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .action-card,
+  .win-btn,
+  .btn-secondary,
+  .btn-danger,
+  .action-icon {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Action card description truncation guard */
+.action-card .cmd {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Footer breathing room */
+footer {
+  padding-bottom: 0.25rem;
+}
