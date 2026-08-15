@@ -1,7 +1,7 @@
 [package]
 name = "poweroptions"
 version = "0.1.0"
-description = "Dark power control for Linux laptops"
+description = "Frameless dark-mode utility to shut down, restart, suspend, hibernate, log out, or lock your Linux laptop fast"
 authors = ["you"]
 license = ""
 repository = ""
